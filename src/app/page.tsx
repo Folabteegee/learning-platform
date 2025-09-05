@@ -1,103 +1,90 @@
+"use client";
+
 import Image from "next/image";
+import { Upload, Award, BookOpen } from "lucide-react";
+import RootLayout from "@/app/layout";
 
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <RootLayout>
+      <div className="min-h-[100svh] w-full sm:w-[93svw] flex flex-col lg:flex-row gap-4 sm:gap-6 px-4 sm:px-6 py-4 sm:py-6 box-border">
+        {/* Left Sidebar - Full height on desktop */}
+        <aside className="w-full lg:w-72 lg:h-[calc(100svh-3rem)] bg-white/90 shadow-lg rounded-xl lg:rounded-[3rem] p-4 sm:p-6 flex flex-col gap-4 sm:gap-6">
+          {/* Profile */}
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-xs sm:text-sm text-gray-500">Welcome back</p>
+              <h2 className="font-semibold text-black sm:text-lg">Tunji Adewale</h2>
+            </div>
+            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full overflow-hidden">
+              <Image
+                src="/images/avatar1.png"
+                alt="Profile"
+                width={80}
+                height={80}
+                className="object-cover w-full h-full"
+              />
+            </div>
+          </div>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+          {/* XP Progress */}
+          <div>
+            <p className="font-medium text-sm text-black">Level 5 Learner</p>
+            <div className="w-full bg-gray-200 rounded-full h-2 sm:h-3 mt-1 sm:mt-2">
+              <div className="bg-blue-500 h-full rounded-full w-3/4"></div>
+            </div>
+            <p className="text-xs text-gray-500 mt-1">750 / 1000 XP</p>
+          </div>
+
+          {/* Badges - Hidden on small mobile */}
+          <div className="hidden sm:block mt-auto pt-2">
+            <p className="font-medium mb-2 text-sm sm:text-base">Badges</p>
+            <div className="flex gap-2">
+              <Award className="text-yellow-500 w-6 h-6 sm:w-8 sm:h-8" />
+              <Award className="text-green-500 w-6 h-6 sm:w-8 sm:h-8" />
+              <Award className="text-blue-500 w-6 h-6 sm:w-8 sm:h-8" />
+            </div>
+          </div>
+        </aside>
+
+        {/* Middle Content - Full height on desktop */}
+        <section className="flex-1 lg:h-[calc(100svh-3rem)] bg-grayscale backdrop-blur-sm relative sm:rounded-tr-[5rem] sm:rounded-bl-[5rem] shadow-lg p-4 sm:p-6 lg:p-8 flex flex-col overflow-hidden">
+          {/* Decorative Corners - Smaller on mobile */}
+          <div className="pointer-events-none absolute top-0 left-0 w-12 h-12 sm:w-20 sm:h-20 lg:w-32 lg:h-32 bg-blue-500 rounded-br-xl sm:rounded-br-[2rem] lg:rounded-br-[3.5rem]"></div>
+          <div className="pointer-events-none absolute bottom-0 right-0 w-12 h-12 sm:w-20 sm:h-20 lg:w-32 lg:h-32 bg-blue-500 rounded-tl-xl sm:rounded-tl-[2rem] lg:rounded-tl-[3.5rem]"></div>
+
+          <h2 className="font-semibold text-white text-base sm:text-lg lg:text-xl z-10 mb-4 sm:mb-6">
+            Choose a Quiz Category
+          </h2>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 text-black gap-3 sm:gap-4 z-10 overflow-auto">
+            {["Microbiology", "Botany", "Physics", "Arts", "Mathematics", "Chemistry"].map(
+              (subject, i) => (
+                <div
+                  key={i}
+                  className="bg-blue-50 hover:bg-blue-200 cursor-pointer rounded-lg  sm:rounded-xl p-3 sm:p-4 flex flex-col items-center text-center transition"
+                >
+                  <BookOpen className="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10 text-blue-600 mb-1 sm:mb-2" />
+                  <span className="font-medium text-xs sm:text-sm">{subject}</span>
+                </div>
+              )
+            )}
+          </div>
+        </section>
+
+        {/* Right Column - AI Upload - Full height on desktop */}
+        <section className="w-full lg:w-80 lg:h-[calc(100svh-3rem)] bg-black/90 backdrop-blur-md text-white rounded-xl sm:rounded-[2rem] lg:rounded-[3rem] shadow-lg p-4 sm:p-6 lg:p-8 flex flex-col items-center justify-center">
+          <h2 className="text-base sm:text-lg lg:text-xl font-bold mb-1 sm:mb-2">AI Study Assistant</h2>
+          <p className="text-gray-300 text-xs sm:text-sm text-center mb-4 sm:mb-6">
+            Upload your notes or textbooks and let AI generate smart questions for you.
+          </p>
+          <label className="w-full inline-flex flex-col items-center justify-center bg-white text-black border-2 border-dashed border-gray-300 rounded-lg sm:rounded-xl p-4 sm:p-6 lg:p-8 cursor-pointer hover:border-blue-400 transition">
+            <Upload className="w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 mb-1 sm:mb-2" />
+            <span className="text-xs sm:text-sm font-medium">Click to upload PDF/Docx</span>
+            <input type="file" className="hidden" accept=".pdf,.doc,.docx" />
+          </label>
+        </section>
+      </div>
+    </RootLayout>
   );
 }
